@@ -2,6 +2,36 @@
 
 Each section lists what changed in the English source since the previous sync. Newest first.
 
+## 2026-11-30 — synced from game commit b92f658990
+
+0 new file(s), 2 file(s) with content changes: 2 string(s) added, 0 removed, 3 with changed English text.
+
+Translators: for every ID under **Changed** compare your translation with the new English text; IDs under **Added** need a translation; IDs under **Removed** can be deleted from your pack.
+
+### StringTableEnDLCBeastmasters.xml
+
+**Added**
+
+- `STACK_STATUS_EFFECT_DEAFENED`
+- `STACK_STATUS_EFFECT_DEAFENED_DESCRIPTION`
+
+**Changed**
+
+- `UNIT_BEASTMASTERS_SUPPORTER_INFO_DESCRIPTION`
+  - old: Grants a friendly unit an immediate extra turn.
+  - new: Grants a friendly unit an immediate extra turn. A unit can only be granted one extra turn per round.
+
+### StringTableEnDLCBeastmastersBases.xml
+
+**Changed**
+
+- `BUILDING_BEASTMASTERS_CREATURE_PRODUCTION_UPGRADE_1`
+  - old: Creature Production Upgrade
+  - new: Automatic Feeder
+- `BUILDING_BEASTMASTERS_CREATURE_PRODUCTION_UPGRADE_1_LORE`
+  - old: Creature Production Upgrade
+  - new: Did you know that keeping your Chickmunks healthy requires a balanced diet containing up to 25 different essential crystals? Your pet is our passion. Yeah, this piece of hardware wasn't made by the Xenauri, but by someone with more of an "I'm okay with selling bullets to the enemy" worldview.
+
 ## 2026-10-23 — synced from game commit a23c612385
 
 0 new file(s), 1 file(s) with content changes: 0 string(s) added, 0 removed, 1 with changed English text.
