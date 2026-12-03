@@ -1,25 +1,25 @@
 # Translation TODO
 
-_Updated 2026-10-06 after importing the community packs into the game (patch 11 / Xenauri Riders DLC); Italian reviewed and updated 2026-11-30 (see section E). Compared against `localization-base-english/`._
+_Updated 2026-12-03: Italian merged into `main` and mirrored into the game as `ModuleLanguagePackIT`. Compared against `localization-base-english/`, which is in sync with the game._
 
-**Italian translators:** the pack is fully translated (Roberto Natta / RobyOne77). What is left is in **section E**.
+**Italian translators:** the pack is complete (Roberto Natta / RobyOne77) - every string ID is present. What is left is in **section E**.
 
-**Status at a glance** - what each community pack still lacks compared with the English base (84 tables, 8 118 strings):
+**Status at a glance** - what each community pack still lacks compared with the English base (84 tables, 8 080 strings):
 
 | Language | Missing string IDs | Strings still showing English text | Xenauri Riders DLC | Last changed-English items (section A) |
 |---|---|---|---|---|
-| RU (Russian) | 32 | 31 (mostly unit/hero/base names) | complete except 1 line | all done |
-| HU (Hungarian) | 19 | 89 | complete except 4 lines + hero names | 7 still pending |
-| PT-BR (Brazilian Portuguese) | 13 | 144 | 15 strings + Arena map in English | 7 still pending |
+| RU (Russian) | 30 | 7 | complete | all done |
+| HU (Hungarian) | 22 | 79 | complete except 2 objective lines + hero names | 7 still pending |
+| PT-BR (Brazilian Portuguese) | 15 | 125 | complete except hero names; Arena map (7 strings) still English | 7 still pending |
 | DE, ES | - | - | - | translated professionally; the packs here are read-only mirrors of the game, no action needed |
-| IT (Italian) | 0 | 297, of which 38 are real gaps (section E) | translated | translated; see section E |
-| KO, UK | 3179 / 4979 | 4745 / 2479 | not started | incomplete packs, not shipped with the game |
+| IT (Italian) | 0 | 197, all of them names, interjections or words Italian shares with English | complete | all done |
+| KO, UK | 3181 / 4980 | 4718 / 2443 | not started | incomplete packs, not shipped with the game |
 
 "Missing" = the ID does not exist in the pack, the game shows English. "Still English" = the ID exists but its text equals the English one; for names (heroes, bases, planets, "Steam") that may be intentional - use your judgement.
 
 ## A. English changed after your translation - needs re-translation
 
-RU is done for all of these (imported 2026-10-06). **HU and PT-BR still have the old meaning.**
+RU and IT are done for all of these. **HU and PT-BR still have the old meaning.**
 
 | ID | File | What changed | New English |
 |---|---|---|---|
@@ -190,62 +190,31 @@ Two notes for the DLC:
 
 ## E. Italian - what is left
 
+The pack is complete: all 8 080 string IDs present, 84 tables, no parse errors, placeholders and colour tags match the English source, no string is left in English. Quotation marks are consistently `“”`. What is below is wording, not coverage.
+
 ### Fix these
 
-| ID | File | Current Italian | Problem |
-|---|---|---|---|
-| `LAN_HOST` | Patch11Release | Il tuo computer sta facendo da server della rete locale | Too long - the game draws this as a short badge in the server browser. English is "Local network host" (18 characters). Use something like "Host rete locale". |
-| `DIALOG_CONSTRUCTION_ZONE_TEXT` | Exploration | Qui i comandanti possono costruire metà prezzo. | Missing preposition: "costruire **a** metà prezzo". |
-| `INFO_PLAYER_CONFIGURATION` | UI | Puoi scegliere un nome giocatore e uno o più giocatori umani per ogni posto multigiocatore. | "hot seat" became "posto" and the sentence was restructured; keep the hot-seat term. |
+| ID | File | English | Current Italian | Problem |
+|---|---|---|---|---|
+| `GIFT` | Patch03EAAfterRelease | Gift | Tesori | This is the trading panel mode for **giving** resources to another player, not treasure. |
+| `GIFT_RESOURCES` | Patch03EAAfterRelease | Gift resources | Risorse tesori | Same; also reads as "resources treasures". |
+| `BUILDING_PIRATES_MUSIC_HALL_DESCRIPTION` | PiratesBases | Adds one more commander for hire. | Aggiunge altri comandanti da ingaggiare. | It is exactly one more commander, not several. |
+| `DIALOG_HERO_ARTIFACT_INVENTORY_SLOT_INCREASE_TEXT` | Exploration | `<color=SOTS_COLOR_ARTIFACT>` | `<color=SOTS_COLOR_EQUIPMENT>` | An artifact slot should use the artifact colour, like the English. |
+| `DIALOG_OBJECT_BATTLE_ARENA_ROUND_1` .. `_3` | Patch15 | Round 1/3 | Turno 1/3 | These are arena rounds; the pack uses `round` for combat rounds elsewhere. |
 
-Two consistency choices to settle and then sweep the pack:
+### Already fixed here - please keep
 
-- Quotation marks are mixed: 48 `«»` against 413 `“”`.
-- `turno` is used for both "turn" and "round", so "an extra turn per round" had to become "un turno extra per round". `STACK_STATUS_EFFECT_REGENERATE_DESCRIPTION` already uses `round`, `COMBAT_ROUND_N` and `TOOLTIP_UNIT_CAN_MOVE` use `turno`.
+Six dialog strings were corrected directly. The English labels are imperative verbs ("press this to do it"), not nouns or past participles.
 
-### Translate these (still showing English)
+| ID | File | English | Was | Now |
+|---|---|---|---|---|
+| `EXPLORATION_BREAK` | Exploration | Break | Pausa | Sfonda |
+| `EXPLORATION_LEAVE_UNTOUCHED` | Exploration | Leave as is | Invariato | Lascia stare |
+| `EXPLORATION_DIALOG_BREAKABLE_OBJECT_TEXT` | Exploration | Do you want to break through? | Vuoi fare il grande salto? | Vuoi aprirti un passaggio? |
+| `EXPLORATION_BUILD_BRIDGE` | Exploration | Activate! | Attivato! | Attiva! |
+| `DIALOG_OBJECT_EVACUATE` | Exploration | Evacuate | Evacuare | Evacua |
+| `EXPLORATION_REVEAL` | Patch11Release | Reveal area. | Area rivelata. | Rivela l'area. |
 
-The other 259 strings that match the English are fine as they are - proper names, interjections, Morse code, `{LOC:...}` references, and words Italian shares with English (Menu, Base, Morale, Area, Clone, Tutorial, Bloom, VSync). These are the real gaps:
+The first three are the breakable-obstacle dialog: its question and its two buttons.
 
-| ID | File | English text |
-|---|---|---|
-| `BUILDING_PIRATES_MUSIC_HALL_DESCRIPTION` | PiratesBases | Adds one more commander for hire. Starting armies of hired commanders are 50% stronger. |
-| `BUILDING_MOLES_REPLICATOR_DESCRIPTION` | MolesBases | Generates <color=SOTS_COLOR_BIOMASS>1 Biomass </color>and<color=SOTS_COLOR_RADIANT> 1 Radiant </color>per turn. |
-| `BUILDING_BEASTMASTERS_SPAWNER_7_LORE` | DLCBeastmastersBases | In the early stages of Blood Ssaari training, they cannot be mounted. One wrong move can earn you a bite. But once a bond of trust is forged, you won’ [...] |
-| `MAPOBJ_GARRISON_UPGRADE_SMALL` | ExplorationMapObjects | <color=SOTS_COLOR_GOLD>Adds three slots for defending units</color> and for commanders with the Builder skill, <color=SOTS_COLOR_GOLD>10 defensive Sen [...] |
-| `SKILL_EFFECT_EXPLORATION_XP_BOOST` | Patch03EAAfterRelease | Increases exploration <color=SOTS_COLOR_XP>Experience points</color> by <color=SOTS_COLOR_GOLD>{1}%</color>. |
-| `OUTLINES_LEGEND_INTERACTIVE` | Patch14 | Pickups and interactive objects with rewards or with available actions |
-| `OUTLINES_LEGEND_NOT_INTERACTIVE` | Patch14 | Your own objects, used objects or revisitable objects that are currently being replenished |
-| `OUTLINES_LEGEND_COMMANDER` | Patch14 | All highlights are colored according to your active commander |
-| `TOOLTIP_UNIT_UPGRADE_NO_BUILDING` | Bases | You must upgrade the Spawner building first. |
-| `TOOLTIP_UNIT_INFO_SPLIT` | Bases | Split this unit stack and/or see unit details. Shortcut: Right-click on the unit slot. |
-| `DIALOG_ITEM_ALREADY_OWNED` | Patch04EAAfterRelease | You're already carrying one of these! |
-| `DIALOG_ITEM_ALREADY_OWNED_TEXT` | Patch04EAAfterRelease | The commander already has this item in their inventory: |
-| `DIALOG_GATE_NEED_KEY` | Patch04EAAfterRelease | This gate is locked! |
-| `DIALOG_GATE_NEED_KEY_TEXT` | Patch04EAAfterRelease | You need the matching key to unlock it: |
-| `EXPLORATION_DIALOG_BREAKABLE_OBJECT_TEXT` | Exploration | Do you want to break through? |
-| `MESSAGE_CAMPAIGN_MOLES_LVL1_THE_END` | CampaignMolesLVL1 | The ship with Furret and Muff on board flew straight for orbit as the nuclear blast destroyed the Primal ruins. For now, the explosion covered their t [...] |
-| `MESSAGE_CAMPAIGN_MOLES_LVL2_PRISON_FURRET_1` | CampaignMolesLVL2 | Hello Kali, I heard that the King of the Smugglers is in trouble, so I jumped into my ship straight away! |
-| `MESSAGE_CAMPAIGN_PIRATES_LVL4_MIDDLE_ISLAND_A_4` | CampaignPiratesLVL4 | Tumori monster or not, we owe him. |
-| `ABILITY_CATEGORY_OFFENSIVE` | HeroAbilitiesCombat | Offensive |
-| `STACK_STATUS_EFFECT_PHASE_MIRROR` | Patch08PsyAbilities | Phase mirror |
-| `MAPOBJ_SIDE_QUEST` | ExplorationMapObjects | Keepers Guild |
-| `MAPOBJ_SIDE_QUEST_DESCRIPTION` | ExplorationMapObjects | Gives a side quest. |
-| `MAPOBJ_MINE_A_DEFENSIVE_UPGRADE` | ExplorationMapObjects | Defensive Upgrade |
-| `NETWORK_PLAYER` | Patch11Release | Current network player |
-| `PLAYERS_IN_SAVE` | UI | Players in this save: |
-| `EDIT_FAST_CAST_COLLECTION` | UI | Edit fast cast collection |
-| `VICTORY_STAT_SHORTCUTS_CREATED` | Patch07 | Shortcuts created |
-| `GIFT` | Patch03EAAfterRelease | Gift |
-| `GIFT_RESOURCES` | Patch03EAAfterRelease | Gift resources |
-| `TEAM` | Patch03EAAfterRelease | Team |
-| `MANUAL_BASE_TITLE` | Patch15 | BASE |
-| `MANUAL_COMMANDER_MORALE` | Patch15 | - Morale |
-| `OPTION_MAP_EDITOR_OPACITY_IN_TERRAIN_MODE` | Options | Object opacity in terrain mode |
-| `MAPOBJ_EVENT_ON_ENTRY` | MapEditorExplorationObjects | Event Trigger 1x1 |
-| `MAPOBJ_EVENT_ON_ENTRY_3_X_3` | MapEditorExplorationObjects | Event Trigger 3x3 |
-| `COMPONENT_MAP_VARIANT_SWITCH` | MapEditorObjectProperties | Map variant switch |
-| `COMPONENT_MAP_VARIANT_FRAGMENT_NAME` | MapEditorObjectProperties | Map fragment |
-| `WORKSHOP_ID` | MapEditor | Workshop ID |
-
-The last six are map-editor only - lowest priority.
+The pack has not had an in-game pass yet, so button and panel labels should be checked where they are actually drawn.
