@@ -131,7 +131,7 @@ Campi prefix\:  CONSUMABLE\_
 
 #### Edifici
 
-Campi prefix\:  MAPOBJ\_EXPLORATION\_, MAPOBJ\_
+Campi prefix\:  MAPOBJ\_EXPLORATION\_, MAPOBJ\_, MAPOBJ\_SIDE
 
 | Originale | Tradotto |
 | :--- | :--- |
@@ -198,6 +198,7 @@ Campi prefix\:  MAPOBJ\_EXPLORATION\_, MAPOBJ\_
 | Warrior Monk Temple | Tempio dei Monaci Guerrieri |
 | Watch Tower | Torre di osservazione |
 | Wishing Well | Pozzo dei desideri |
+| Keepers Guild | Gilda dei Custodi |
 
 #### Equipaggiamento \(Oggetti da raccogliere\)
 
